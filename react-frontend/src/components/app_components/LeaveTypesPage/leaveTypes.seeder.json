@@ -1,0 +1,23 @@
+[
+    {
+        "name": "Annual",
+        "code": "AL",
+        "daysPerYear": 14,
+        "paid": true,
+        "active": true
+    },
+    {
+        "name": "Sick",
+        "code": "SL",
+        "daysPerYear": 14,
+        "paid": true,
+        "active": true
+    },
+    {
+        "name": "Unpaid",
+        "code": "UL",
+        "daysPerYear": 0,
+        "paid": false,
+        "active": true
+    }
+]

@@ -1,0 +1,1151 @@
+{
+  "projectName": "hr-management",
+  "description": "HR system for leave applications, workdays, tasks, and sprints. Staff request leave, record each workday, and plan work inside sprints.",
+  "auth": "jwt",
+  "database": {
+    "pathToLogo": {
+      "s": "/assets/applications_logos/mongodb-s.png",
+      "l": "/assets/applications_logos/mongodb.png"
+    },
+    "appName": "mongodb-database",
+    "disabled": false,
+    "type": "database",
+    "name": "mongodb",
+    "label": "MongoDB"
+  },
+  "stack": [
+    {
+      "appName": "nodejs-backend",
+      "pathToLogo": {
+        "s": "/assets/applications_logos/nodejs-s.png",
+        "l": "/assets/applications_logos/nodejs.png"
+      },
+      "type": "backend",
+      "name": "nodejs",
+      "label": "Node.js Express Feathers.js",
+      "environments": [],
+      "versions": []
+    },
+    {
+      "appName": "react-frontend",
+      "pathToLogo": {
+        "s": "/assets/applications_logos/react-s.png",
+        "l": "/assets/applications_logos/react.png"
+      },
+      "type": "frontend",
+      "name": "react",
+      "label": "React JavaScript",
+      "environments": [],
+      "versions": []
+    }
+  ],
+  "appearance": {
+    "theme": "lara-light-cyan",
+    "appMenu": "HR",
+    "appIcon": "Employees",
+    "fontFamily": "Inter, sans-serif",
+    "fontSize": "14px",
+    "services": {
+      "leaveTypes": {
+        "theme": "lara-light-cyan",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "tableColWidth": 8,
+        "dialogFieldsPerRow": 2,
+        "appMenu": "HR",
+        "appIcon": "Employees",
+        "menu": "HR",
+        "icon": "Admin",
+        "menuIcon": "Employees",
+        "menus": [
+          {
+            "label": "HR",
+            "icon": "Employees"
+          }
+        ]
+      },
+      "leaveApplications": {
+        "theme": "lara-light-cyan",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "tableColWidth": 8,
+        "dialogFieldsPerRow": 2,
+        "appMenu": "HR",
+        "appIcon": "Employees",
+        "menu": "HR",
+        "icon": "Documents",
+        "menuIcon": "Employees",
+        "menus": [
+          {
+            "label": "HR",
+            "icon": "Employees"
+          }
+        ]
+      },
+      "workdays": {
+        "theme": "lara-light-cyan",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "tableColWidth": 8,
+        "dialogFieldsPerRow": 2,
+        "appMenu": "HR",
+        "appIcon": "Employees",
+        "menu": "HR",
+        "icon": "Data",
+        "menuIcon": "Employees",
+        "menus": [
+          {
+            "label": "HR",
+            "icon": "Employees"
+          }
+        ]
+      },
+      "sprints": {
+        "theme": "lara-light-cyan",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "tableColWidth": 8,
+        "dialogFieldsPerRow": 2,
+        "appMenu": "HR",
+        "appIcon": "Employees",
+        "menu": "HR",
+        "icon": "Report",
+        "menuIcon": "Employees",
+        "menus": [
+          {
+            "label": "HR",
+            "icon": "Employees"
+          }
+        ]
+      },
+      "tasks": {
+        "theme": "lara-light-cyan",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "tableColWidth": 8,
+        "dialogFieldsPerRow": 2,
+        "appMenu": "HR",
+        "appIcon": "Employees",
+        "menu": "HR",
+        "icon": "Files",
+        "menuIcon": "Employees",
+        "menus": [
+          {
+            "label": "HR",
+            "icon": "Employees"
+          }
+        ]
+      }
+    }
+  },
+  "services": [
+    {
+      "serviceName": "leaveTypes",
+      "databaseName": "leaveTypes",
+      "displayName": "Leave types",
+      "description": "Annual, sick, unpaid, and other leave categories.",
+      "icon": "pi pi-tags",
+      "timestamp": true,
+      "createdBy": true,
+      "updatedBy": true,
+      "create": true,
+      "edit": true,
+      "delete": true,
+      "single": true,
+      "sidebar": [],
+      "skip": false,
+      "downloadable": true,
+      "ui": {
+        "theme": "lara-light-cyan",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "tableColWidth": 8,
+        "dialogFieldsPerRow": 2,
+        "appMenu": "HR",
+        "appIcon": "Employees",
+        "menu": "HR",
+        "icon": "Admin",
+        "menuIcon": "Employees",
+        "menus": [
+          {
+            "label": "HR",
+            "icon": "Employees"
+          }
+        ]
+      },
+      "schemaList": [
+        {
+          "fieldName": "name",
+          "type": "String",
+          "label": "Name",
+          "component": "inputText",
+          "required": true,
+          "unique": true,
+          "trim": true,
+          "index": true,
+          "searchable": true,
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "min": 2,
+          "max": 80,
+          "enumValues": [],
+          "reference": {
+            "identifierFieldName": []
+          }
+        },
+        {
+          "fieldName": "code",
+          "type": "String",
+          "label": "Code",
+          "component": "inputText",
+          "required": true,
+          "unique": true,
+          "trim": true,
+          "uppercase": true,
+          "index": true,
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "min": 1,
+          "max": 12,
+          "enumValues": [],
+          "reference": {
+            "identifierFieldName": []
+          }
+        },
+        {
+          "fieldName": "daysPerYear",
+          "type": "Number",
+          "label": "Days per year",
+          "component": "inputNumber",
+          "required": true,
+          "min": 0,
+          "max": 365,
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "enumValues": [],
+          "reference": {
+            "identifierFieldName": []
+          }
+        },
+        {
+          "fieldName": "paid",
+          "type": "Boolean",
+          "label": "Paid",
+          "component": "p_boolean",
+          "default": true,
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "enumValues": [],
+          "reference": {
+            "identifierFieldName": []
+          }
+        },
+        {
+          "fieldName": "active",
+          "type": "Boolean",
+          "label": "Active",
+          "component": "p_boolean",
+          "default": true,
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "enumValues": [],
+          "reference": {
+            "identifierFieldName": []
+          }
+        }
+      ],
+      "seeder": [
+        {
+          "name": "Annual",
+          "code": "AL",
+          "daysPerYear": 14,
+          "paid": true,
+          "active": true
+        },
+        {
+          "name": "Sick",
+          "code": "SL",
+          "daysPerYear": 14,
+          "paid": true,
+          "active": true
+        },
+        {
+          "name": "Unpaid",
+          "code": "UL",
+          "daysPerYear": 0,
+          "paid": false,
+          "active": true
+        }
+      ]
+    },
+    {
+      "serviceName": "leaveApplications",
+      "databaseName": "leaveApplications",
+      "displayName": "Leave applications",
+      "description": "Staff leave requests, from draft through approval.",
+      "icon": "pi pi-calendar",
+      "timestamp": true,
+      "createdBy": true,
+      "updatedBy": true,
+      "create": true,
+      "edit": true,
+      "delete": true,
+      "single": true,
+      "sidebar": [],
+      "skip": false,
+      "downloadable": true,
+      "ui": {
+        "theme": "lara-light-cyan",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "tableColWidth": 8,
+        "dialogFieldsPerRow": 2,
+        "appMenu": "HR",
+        "appIcon": "Employees",
+        "menu": "HR",
+        "icon": "Documents",
+        "menuIcon": "Employees",
+        "menus": [
+          {
+            "label": "HR",
+            "icon": "Employees"
+          }
+        ]
+      },
+      "schemaList": [
+        {
+          "fieldName": "reference",
+          "type": "String",
+          "label": "Reference",
+          "component": "inputText",
+          "required": true,
+          "unique": true,
+          "trim": true,
+          "index": true,
+          "searchable": true,
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "min": 2,
+          "max": 40,
+          "enumValues": [],
+          "reference": {
+            "identifierFieldName": []
+          }
+        },
+        {
+          "fieldName": "employee",
+          "type": "ObjectId",
+          "label": "Employee",
+          "component": "dropdown",
+          "required": true,
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "enumValues": [],
+          "reference": {
+            "refServiceName": "employees",
+            "refDatabaseName": "employees",
+            "relationshipType": "one-to-one",
+            "identifierFieldName": [
+              "fullname"
+            ]
+          }
+        },
+        {
+          "fieldName": "leaveType",
+          "type": "ObjectId",
+          "label": "Leave type",
+          "component": "dropdown",
+          "required": true,
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "enumValues": [],
+          "reference": {
+            "refServiceName": "leaveTypes",
+            "refDatabaseName": "leaveTypes",
+            "relationshipType": "one-to-one",
+            "identifierFieldName": [
+              "name"
+            ]
+          }
+        },
+        {
+          "fieldName": "startDate",
+          "type": "Date",
+          "label": "Start date",
+          "component": "p_calendar",
+          "required": true,
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "enumValues": [],
+          "reference": {
+            "identifierFieldName": []
+          }
+        },
+        {
+          "fieldName": "endDate",
+          "type": "Date",
+          "label": "End date",
+          "component": "p_calendar",
+          "required": true,
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "enumValues": [],
+          "reference": {
+            "identifierFieldName": []
+          }
+        },
+        {
+          "fieldName": "days",
+          "type": "Number",
+          "label": "Days",
+          "component": "inputNumber",
+          "required": true,
+          "min": 0,
+          "max": 365,
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "enumValues": [],
+          "reference": {
+            "identifierFieldName": []
+          }
+        },
+        {
+          "fieldName": "reason",
+          "type": "String",
+          "label": "Reason",
+          "component": "inputTextarea",
+          "trim": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": false,
+          "creatable": true,
+          "editable": true,
+          "colWidth": 12,
+          "max": 500,
+          "enumValues": [],
+          "reference": {
+            "identifierFieldName": []
+          }
+        },
+        {
+          "fieldName": "status",
+          "type": "String",
+          "label": "Status",
+          "component": "dropdown",
+          "required": true,
+          "default": "Pending",
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "enumValues": [
+            "Draft",
+            "Pending",
+            "Approved",
+            "Rejected",
+            "Cancelled"
+          ],
+          "reference": {
+            "identifierFieldName": []
+          }
+        },
+        {
+          "fieldName": "approver",
+          "type": "ObjectId",
+          "label": "Approver",
+          "component": "dropdown",
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "enumValues": [],
+          "reference": {
+            "refServiceName": "employees",
+            "refDatabaseName": "employees",
+            "relationshipType": "one-to-one",
+            "identifierFieldName": [
+              "fullname"
+            ]
+          }
+        },
+        {
+          "fieldName": "decidedOn",
+          "type": "Date",
+          "label": "Decided on",
+          "component": "p_calendar",
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": false,
+          "creatable": true,
+          "editable": true,
+          "enumValues": [],
+          "reference": {
+            "identifierFieldName": []
+          }
+        },
+        {
+          "fieldName": "decisionNote",
+          "type": "String",
+          "label": "Decision note",
+          "component": "inputTextarea",
+          "trim": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": false,
+          "creatable": true,
+          "editable": true,
+          "colWidth": 12,
+          "max": 500,
+          "enumValues": [],
+          "reference": {
+            "identifierFieldName": []
+          }
+        }
+      ],
+      "seeder": []
+    },
+    {
+      "serviceName": "workdays",
+      "databaseName": "workdays",
+      "displayName": "Workdays",
+      "description": "One record for each employee day: present, remote, absent, leave, or holiday.",
+      "icon": "pi pi-clock",
+      "timestamp": true,
+      "createdBy": true,
+      "updatedBy": true,
+      "create": true,
+      "edit": true,
+      "delete": true,
+      "single": true,
+      "sidebar": [],
+      "skip": false,
+      "downloadable": true,
+      "ui": {
+        "theme": "lara-light-cyan",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "tableColWidth": 8,
+        "dialogFieldsPerRow": 2,
+        "appMenu": "HR",
+        "appIcon": "Employees",
+        "menu": "HR",
+        "icon": "Data",
+        "menuIcon": "Employees",
+        "menus": [
+          {
+            "label": "HR",
+            "icon": "Employees"
+          }
+        ]
+      },
+      "schemaList": [
+        {
+          "fieldName": "employee",
+          "type": "ObjectId",
+          "label": "Employee",
+          "component": "dropdown",
+          "required": true,
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "enumValues": [],
+          "reference": {
+            "refServiceName": "employees",
+            "refDatabaseName": "employees",
+            "relationshipType": "one-to-one",
+            "identifierFieldName": [
+              "fullname"
+            ]
+          }
+        },
+        {
+          "fieldName": "workDate",
+          "type": "Date",
+          "label": "Work date",
+          "component": "p_calendar",
+          "required": true,
+          "index": true,
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "enumValues": [],
+          "reference": {
+            "identifierFieldName": []
+          }
+        },
+        {
+          "fieldName": "status",
+          "type": "String",
+          "label": "Status",
+          "component": "dropdown",
+          "required": true,
+          "default": "Planned",
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "enumValues": [
+            "Planned",
+            "Present",
+            "Absent",
+            "Remote",
+            "On leave",
+            "Holiday"
+          ],
+          "reference": {
+            "identifierFieldName": []
+          }
+        },
+        {
+          "fieldName": "startTime",
+          "type": "String",
+          "label": "Start time",
+          "component": "inputText",
+          "trim": true,
+          "description": "Local time, such as 09:00.",
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "max": 8,
+          "enumValues": [],
+          "reference": {
+            "identifierFieldName": []
+          }
+        },
+        {
+          "fieldName": "endTime",
+          "type": "String",
+          "label": "End time",
+          "component": "inputText",
+          "trim": true,
+          "description": "Local time, such as 18:00.",
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "max": 8,
+          "enumValues": [],
+          "reference": {
+            "identifierFieldName": []
+          }
+        },
+        {
+          "fieldName": "hours",
+          "type": "Number",
+          "label": "Hours",
+          "component": "inputNumber",
+          "min": 0,
+          "max": 24,
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "enumValues": [],
+          "reference": {
+            "identifierFieldName": []
+          }
+        },
+        {
+          "fieldName": "leaveApplication",
+          "type": "ObjectId",
+          "label": "Leave application",
+          "component": "dropdown",
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "enumValues": [],
+          "reference": {
+            "refServiceName": "leaveApplications",
+            "refDatabaseName": "leaveApplications",
+            "relationshipType": "one-to-one",
+            "identifierFieldName": [
+              "reference"
+            ]
+          }
+        },
+        {
+          "fieldName": "notes",
+          "type": "String",
+          "label": "Notes",
+          "component": "inputTextarea",
+          "trim": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": false,
+          "creatable": true,
+          "editable": true,
+          "colWidth": 12,
+          "max": 500,
+          "enumValues": [],
+          "reference": {
+            "identifierFieldName": []
+          }
+        }
+      ],
+      "seeder": []
+    },
+    {
+      "serviceName": "sprints",
+      "databaseName": "sprints",
+      "displayName": "Sprints",
+      "description": "Time-boxed delivery periods that group HR and delivery tasks.",
+      "icon": "pi pi-flag",
+      "timestamp": true,
+      "createdBy": true,
+      "updatedBy": true,
+      "create": true,
+      "edit": true,
+      "delete": true,
+      "single": true,
+      "sidebar": [],
+      "skip": false,
+      "downloadable": true,
+      "ui": {
+        "theme": "lara-light-cyan",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "tableColWidth": 8,
+        "dialogFieldsPerRow": 2,
+        "appMenu": "HR",
+        "appIcon": "Employees",
+        "menu": "HR",
+        "icon": "Report",
+        "menuIcon": "Employees",
+        "menus": [
+          {
+            "label": "HR",
+            "icon": "Employees"
+          }
+        ]
+      },
+      "schemaList": [
+        {
+          "fieldName": "name",
+          "type": "String",
+          "label": "Name",
+          "component": "inputText",
+          "required": true,
+          "unique": true,
+          "trim": true,
+          "index": true,
+          "searchable": true,
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "min": 2,
+          "max": 80,
+          "enumValues": [],
+          "reference": {
+            "identifierFieldName": []
+          }
+        },
+        {
+          "fieldName": "goal",
+          "type": "String",
+          "label": "Goal",
+          "component": "inputTextarea",
+          "trim": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": false,
+          "creatable": true,
+          "editable": true,
+          "colWidth": 12,
+          "max": 500,
+          "enumValues": [],
+          "reference": {
+            "identifierFieldName": []
+          }
+        },
+        {
+          "fieldName": "startDate",
+          "type": "Date",
+          "label": "Start date",
+          "component": "p_calendar",
+          "required": true,
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "enumValues": [],
+          "reference": {
+            "identifierFieldName": []
+          }
+        },
+        {
+          "fieldName": "endDate",
+          "type": "Date",
+          "label": "End date",
+          "component": "p_calendar",
+          "required": true,
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "enumValues": [],
+          "reference": {
+            "identifierFieldName": []
+          }
+        },
+        {
+          "fieldName": "status",
+          "type": "String",
+          "label": "Status",
+          "component": "dropdown",
+          "required": true,
+          "default": "Planned",
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "enumValues": [
+            "Planned",
+            "Active",
+            "Completed",
+            "Closed"
+          ],
+          "reference": {
+            "identifierFieldName": []
+          }
+        },
+        {
+          "fieldName": "owner",
+          "type": "ObjectId",
+          "label": "Owner",
+          "component": "dropdown",
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "enumValues": [],
+          "reference": {
+            "refServiceName": "employees",
+            "refDatabaseName": "employees",
+            "relationshipType": "one-to-one",
+            "identifierFieldName": [
+              "fullname"
+            ]
+          }
+        }
+      ],
+      "seeder": []
+    },
+    {
+      "serviceName": "tasks",
+      "databaseName": "tasks",
+      "displayName": "Tasks",
+      "description": "Work items assigned to an employee and grouped in a sprint.",
+      "icon": "pi pi-check-square",
+      "timestamp": true,
+      "createdBy": true,
+      "updatedBy": true,
+      "create": true,
+      "edit": true,
+      "delete": true,
+      "single": true,
+      "sidebar": [],
+      "skip": false,
+      "downloadable": true,
+      "ui": {
+        "theme": "lara-light-cyan",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "tableColWidth": 8,
+        "dialogFieldsPerRow": 2,
+        "appMenu": "HR",
+        "appIcon": "Employees",
+        "menu": "HR",
+        "icon": "Files",
+        "menuIcon": "Employees",
+        "menus": [
+          {
+            "label": "HR",
+            "icon": "Employees"
+          }
+        ]
+      },
+      "schemaList": [
+        {
+          "fieldName": "title",
+          "type": "String",
+          "label": "Title",
+          "component": "inputText",
+          "required": true,
+          "trim": true,
+          "index": true,
+          "searchable": true,
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "min": 2,
+          "max": 160,
+          "enumValues": [],
+          "reference": {
+            "identifierFieldName": []
+          }
+        },
+        {
+          "fieldName": "description",
+          "type": "String",
+          "label": "Description",
+          "component": "inputTextarea",
+          "trim": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": false,
+          "creatable": true,
+          "editable": true,
+          "colWidth": 12,
+          "max": 1000,
+          "enumValues": [],
+          "reference": {
+            "identifierFieldName": []
+          }
+        },
+        {
+          "fieldName": "sprint",
+          "type": "ObjectId",
+          "label": "Sprint",
+          "component": "dropdown",
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "enumValues": [],
+          "reference": {
+            "refServiceName": "sprints",
+            "refDatabaseName": "sprints",
+            "relationshipType": "one-to-one",
+            "identifierFieldName": [
+              "name"
+            ]
+          }
+        },
+        {
+          "fieldName": "assignee",
+          "type": "ObjectId",
+          "label": "Assignee",
+          "component": "dropdown",
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "enumValues": [],
+          "reference": {
+            "refServiceName": "employees",
+            "refDatabaseName": "employees",
+            "relationshipType": "one-to-one",
+            "identifierFieldName": [
+              "fullname"
+            ]
+          }
+        },
+        {
+          "fieldName": "status",
+          "type": "String",
+          "label": "Status",
+          "component": "dropdown",
+          "required": true,
+          "default": "Backlog",
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "enumValues": [
+            "Backlog",
+            "To do",
+            "In progress",
+            "In review",
+            "Done"
+          ],
+          "reference": {
+            "identifierFieldName": []
+          }
+        },
+        {
+          "fieldName": "priority",
+          "type": "String",
+          "label": "Priority",
+          "component": "dropdown",
+          "required": true,
+          "default": "Medium",
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "enumValues": [
+            "Low",
+            "Medium",
+            "High",
+            "Urgent"
+          ],
+          "reference": {
+            "identifierFieldName": []
+          }
+        },
+        {
+          "fieldName": "storyPoints",
+          "type": "Number",
+          "label": "Story points",
+          "component": "inputNumber",
+          "min": 0,
+          "max": 100,
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "enumValues": [],
+          "reference": {
+            "identifierFieldName": []
+          }
+        },
+        {
+          "fieldName": "dueDate",
+          "type": "Date",
+          "label": "Due date",
+          "component": "p_calendar",
+          "sortable": true,
+          "display": true,
+          "displayOnEdit": true,
+          "displayOnSingle": true,
+          "displayOnDataTable": true,
+          "creatable": true,
+          "editable": true,
+          "enumValues": [],
+          "reference": {
+            "identifierFieldName": []
+          }
+        }
+      ],
+      "seeder": []
+    }
+  ]
+}
